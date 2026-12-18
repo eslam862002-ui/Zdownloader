@@ -1,100 +1,251 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#0F111A"
-    android:gravity="center_horizontal"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="ZDownloader"
-        android:textColor="#FFD700"
-        android:textSize="28sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:text="YouTube • Facebook • Reels"
-        android:textColor="#9AA0B5"
-        android:textSize="13sp" />
-
-    <EditText
-        android:id="@+id/etUrl"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#1C1F2E"
-        android:hint="الصق رابط الفيديو هنا..."
-        android:inputType="textUri"
-        android:padding="14dp"
-        android:textColor="#FFFFFF"
-        android:textColorHint="#757B94" />
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="20dp">
 
-    <RadioGroup
-        android:id="@+id/rgFormat"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:gravity="center"
-        android:orientation="horizontal">
+        <ImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:layout_marginTop="12dp"
+            android:contentDescription="شعار ZDownloader"
+            android:src="@drawable/ic_app_logo" />
 
-        <RadioButton
-            android:id="@+id/rbVideo"
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="24dp"
-            android:checked="true"
-            android:text="فيديو (MP4)"
-            android:textColor="#FFFFFF" />
+            android:layout_marginTop="10dp"
+            android:text="ZDownloader"
+            android:textColor="#FFD700"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
-        <RadioButton
-            android:id="@+id/rbAudio"
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="صوت فقط (MP3)"
-            android:textColor="#FFFFFF" />
-    </RadioGroup>
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="20dp"
+            android:gravity="center"
+            android:text="Reels • Shorts • TikTok • Facebook • Instagram • YouTube"
+            android:textColor="#9AA0B5"
+            android:textSize="12sp" />
 
-    <Button
-        android:id="@+id/btnDownload"
-        android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginTop="20dp"
-        android:backgroundTint="#FFD700"
-        android:text="تحميل الآن"
-        android:textColor="#0F111A"
-        android:textStyle="bold" />
+        <EditText
+            android:id="@+id/etUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1C1F2E"
+            android:hint="الصق رابط الفيديو أو الريلز هنا..."
+            android:imeOptions="actionDone"
+            android:inputType="textUri"
+            android:maxLines="3"
+            android:minHeight="52dp"
+            android:padding="14dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#757B94"
+            android:textSize="14sp" />
 
-    <ProgressBar
-        android:id="@+id/progressBar"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:max="100"
-        android:progress="0" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
 
-    <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:gravity="center"
-        android:text="جاهز للتحميل"
-        android:textColor="#C4C9DB"
-        android:textSize="14sp" />
+            <Button
+                android:id="@+id/btnPaste"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="#1E2538"
+                android:text="لصق الرابط"
+                android:textColor="#FFD700"
+                android:textSize="13sp" />
 
-    <Button
-        android:id="@+id/btnUpdate"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="تحديث محرك التحميل"
-        android:textColor="#FFD700" />
-</LinearLayout>
+            <Button
+                android:id="@+id/btnClear"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="#1E2538"
+                android:text="مسح"
+                android:textColor="#C4C9DB"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <RadioGroup
+            android:id="@+id/rgFormat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbVideo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="20dp"
+                android:checked="true"
+                android:text="فيديو (MP4)"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/rbAudio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="صوت فقط (MP3)"
+                android:textColor="#FFFFFF" />
+        </RadioGroup>
+
+        <RadioGroup
+            android:id="@+id/rgQuality"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbBest"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:checked="true"
+                android:text="أفضل جودة"
+                android:textColor="#D0D5E6"
+                android:textSize="13sp" />
+
+            <RadioButton
+                android:id="@+id/rb720"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:text="720p"
+                android:textColor="#D0D5E6"
+                android:textSize="13sp" />
+
+            <RadioButton
+                android:id="@+id/rb480"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="480p"
+                android:textColor="#D0D5E6"
+                android:textSize="13sp" />
+        </RadioGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnDownload"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:backgroundTint="#FFD700"
+                android:text="تحميل الآن"
+                android:textColor="#0F111A"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnCancel"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="52dp"
+                android:layout_marginStart="8dp"
+                android:text="إلغاء"
+                android:textColor="#FF6B6B"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:max="100"
+            android:progress="0" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#151824"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:padding="12dp"
+            android:text="جاهز للتحميل"
+            android:textColor="#C4C9DB"
+            android:textIsSelectable="true"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:id="@+id/layoutActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btnOpenFile"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="#10B981"
+                android:text="فتح الملف"
+                android:textColor="#091116"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnShareFile"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:text="مشاركة"
+                android:textColor="#FFD700" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnUpdate"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="تحديث محرك التحميل"
+            android:textColor="#FFD700" />
+
+        <TextView
+            android:id="@+id/tvEngineVersion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="12dp"
+            android:text="محرك yt-dlp + FFmpeg + QuickJS"
+            android:textColor="#6B728A"
+            android:textSize="11sp" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,66 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Rounded badge background -->
+    <path android:pathData="M24,6 L84,6 Q102,6 102,24 L102,84 Q102,102 84,102 L24,102 Q6,102 6,84 L6,24 Q6,6 24,6 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="102"
+                android:endY="102"
+                android:startX="6"
+                android:startY="6"
+                android:type="linear">
+                <item
+                    android:color="#1E2746"
+                    android:offset="0" />
+                <item
+                    android:color="#121626"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle golden border -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,7.5 L84,7.5 Q100.5,7.5 100.5,24 L100.5,84 Q100.5,100.5 84,100.5 L24,100.5 Q7.5,100.5 7.5,84 L7.5,24 Q7.5,7.5 24,7.5 Z"
+        android:strokeAlpha="0.5"
+        android:strokeColor="#FFD700"
+        android:strokeWidth="2.2" />
+
+    <!-- Bold geometric Z -->
+    <path android:pathData="M31,24 L77,24 Q79,24 79,26 L79,30.8 Q79,32.3 77.6,33.4 L45.5,51.2 L77,51.2 Q79,51.2 79,53.2 L79,57 Q79,59 77,59 L31,59 Q29,59 29,57 L29,52.2 Q29,50.7 30.4,49.6 L62.5,31.8 L31,31.8 Q29,31.8 29,29.8 L29,26 Q29,24 31,24 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="79"
+                android:endY="59"
+                android:startX="29"
+                android:startY="24"
+                android:type="linear">
+                <item
+                    android:color="#FFE55C"
+                    android:offset="0" />
+                <item
+                    android:color="#FFD700"
+                    android:offset="0.5" />
+                <item
+                    android:color="#FF9F1C"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Downward download arrow -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50,61.5 L58,61.5 L58,68.5 L66,68.5 L54,79.5 L42,68.5 L50,68.5 Z" />
+
+    <!-- Download tray bar -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M36,81.5 L72,81.5 Q74.5,81.5 74.5,83.8 L74.5,83.8 Q74.5,86 72,86 L36,86 Q33.5,86 33.5,83.8 L33.5,83.8 Q33.5,81.5 36,81.5 Z" />
+</vector>
