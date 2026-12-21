@@ -200,6 +200,22 @@ class MainActivity : AppCompatActivity() {
         btnUpdate.setOnClickListener {
             updateEngineManually()
         }
+
+        findViewById<Button>(R.id.btnDevCall).setOnClickListener {
+            try {
+                startActivity(Intent(Intent.ACTION_DIAL, android.net.Uri.parse("tel:01092994559")))
+            } catch (_: Throwable) {
+                Toast.makeText(this, "تعذر فتح تطبيق الاتصال", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        findViewById<Button>(R.id.btnDevWhatsapp).setOnClickListener {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://wa.me/201092994559")))
+            } catch (_: Throwable) {
+                Toast.makeText(this, "تعذر فتح واتساب", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun setQualitySelectorEnabled(enabled: Boolean) {
